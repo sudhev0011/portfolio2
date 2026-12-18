@@ -207,6 +207,12 @@ img {
   background-color: rgba(255, 255, 255, 0.18);
 }
 
+.lento-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .lento-btn__roll {
   position: relative;
   display: inline-block;
@@ -1507,6 +1513,19 @@ img {
   min-height: 144px;
   resize: vertical;
   height: auto;
+}
+
+.form-status {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.form-status--success {
+  color: var(--color-accent);
+}
+
+.form-status--error {
+  color: #dc2626;
 }
 
 @media (max-width: 960px) {

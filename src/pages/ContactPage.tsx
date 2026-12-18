@@ -3,19 +3,86 @@ import { contactSteps, profile } from "../data/portfolio";
 import { FaqSection } from "../components/FaqSection";
 import { Button } from "../components/Button";
 
-export function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    projectType: "Full-time role",
-    timeline: "Immediate",
-    message: "",
-  });
+type SubmitStatus = "idle" | "submitting" | "success" | "error";
 
-  function handleSubmit(e: FormEvent) {
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  projectType: "Full-time role",
+  timeline: "Immediate",
+  message: "",
+};
+
+export function ContactPage() {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
+  const [formData, setFormData] = useState(INITIAL_FORM);
+
+  function updateField<K extends keyof typeof INITIAL_FORM>(key: K, value: string) {
+    if (status === "success" || status === "error") {
+      setStatus("idle");
+      setStatusMessage("");
+    }
+    setFormData((prev) => ({ ...prev, [key]: value }));
+  }
+
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setSubmitted(true);
+    if (status === "submitting") return;
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setStatus("error");
+      setStatusMessage(
+        `Email delivery is not configured yet. Please reach out directly at ${profile.email}.`
+      );
+      return;
+    }
+
+    setStatus("submitting");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `Portfolio inquiry from ${formData.name.trim()} (${formData.projectType})`,
+          from_name: `${profile.fullName} Portfolio`,
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          replyto: formData.email.trim(),
+          project_type: formData.projectType,
+          timeline: formData.timeline,
+          message: formData.message.trim(),
+          botcheck: botcheck ? "1" : "",
+        }),
+      });
+
+      const data = (await response.json()) as { success?: boolean; message?: string };
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to send message. Please try again.");
+      }
+
+      setStatus("success");
+      setStatusMessage("Thanks! Your message has been sent — I’ll reply within one working day.");
+      setFormData(INITIAL_FORM);
+    } catch (err) {
+      setStatus("error");
+      setStatusMessage(
+        err instanceof Error
+          ? `${err.message} You can also email ${profile.email}.`
+          : `Could not send message. You can also email ${profile.email}.`
+      );
+    }
   }
 
   return (
@@ -74,16 +141,28 @@ export function ContactPage() {
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                style={{ display: "none" }}
+                aria-hidden="true"
+              />
+
               <div className="form-row">
                 <label className="form-field">
                   <span className="form-label">Name</span>
                   <input
                     type="text"
+                    name="name"
                     required
                     className="form-input"
                     placeholder="Your name"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) => updateField("name", e.target.value)}
                   />
                 </label>
 
@@ -91,11 +170,12 @@ export function ContactPage() {
                   <span className="form-label">Email</span>
                   <input
                     type="email"
+                    name="email"
                     required
                     className="form-input"
                     placeholder="you@company.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) => updateField("email", e.target.value)}
                   />
                 </label>
               </div>
@@ -104,9 +184,10 @@ export function ContactPage() {
                 <label className="form-field">
                   <span className="form-label">Project type</span>
                   <select
+                    name="projectType"
                     className="form-input"
                     value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                    onChange={(e) => updateField("projectType", e.target.value)}
                   >
                     <option value="Full-time role">Full-time role</option>
                     <option value="Full-stack web app">Full-stack web app</option>
@@ -119,9 +200,10 @@ export function ContactPage() {
                 <label className="form-field">
                   <span className="form-label">Timeline</span>
                   <select
+                    name="timeline"
                     className="form-input"
                     value={formData.timeline}
-                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                    onChange={(e) => updateField("timeline", e.target.value)}
                   >
                     <option value="Immediate">Immediate</option>
                     <option value="Within 1 month">Within 1 month</option>
@@ -134,23 +216,49 @@ export function ContactPage() {
               <label className="form-field">
                 <span className="form-label">Tell me about your project</span>
                 <textarea
+                  name="message"
                   required
                   className="form-input form-textarea"
                   placeholder="Share details about the role, project, or stack..."
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) => updateField("message", e.target.value)}
                 />
               </label>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", flexWrap: "wrap" }}>
-                {submitted ? (
-                  <span className="t-body-s" style={{ color: "var(--color-accent)" }}>
-                    Message captured locally. For direct email, reach out at {profile.email}.
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                }}
+              >
+                {status === "success" ? (
+                  <span className="form-status form-status--success" role="status">
+                    {statusMessage}
+                  </span>
+                ) : status === "error" ? (
+                  <span className="form-status form-status--error" role="alert">
+                    {statusMessage}
                   </span>
                 ) : (
                   <span />
                 )}
-                <Button label={submitted ? "Sent" : "Send message"} type="submit" variant="primary" size="md" showArrow={false} />
+                <Button
+                  label={
+                    status === "submitting"
+                      ? "Sending..."
+                      : status === "success"
+                        ? "Sent"
+                        : "Send message"
+                  }
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  showArrow={false}
+                  disabled={status === "submitting"}
+                />
               </div>
             </form>
           </div>
