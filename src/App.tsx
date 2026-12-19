@@ -7,6 +7,7 @@ import { HomePage } from "./pages/HomePage";
 import { WorkPage } from "./pages/WorkPage";
 import { WorkDetailPage } from "./pages/WorkDetailPage";
 import { AboutPage } from "./pages/AboutPage";
+import { ResumePage } from "./pages/ResumePage";
 import { ContactPage } from "./pages/ContactPage";
 import { LegalPage } from "./pages/LegalPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -40,6 +41,7 @@ export function App() {
           <Route path="/work" element={<WorkPage />} />
           <Route path="/work/:slug" element={<WorkDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/legal/:slug" element={<LegalPage />} />
           <Route path="*" element={<NotFoundPage />} />

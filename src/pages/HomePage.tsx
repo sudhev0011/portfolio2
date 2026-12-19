@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { FileText, Sparkles } from "lucide-react";
 import { profile, projects, stackLayers, type StackLayer } from "../data/portfolio";
 import { Button } from "../components/Button";
 import { SectionHead } from "../components/SectionHead";
@@ -200,6 +200,14 @@ export function HomePage() {
                 size="hero"
                 showArrow={false}
                 icon={<Sparkles size={14} strokeWidth={2} aria-hidden="true" />}
+              />
+              <Button
+                label="Resume"
+                to="/resume"
+                variant="soft"
+                size="hero"
+                showArrow={false}
+                icon={<FileText size={14} strokeWidth={2} aria-hidden="true" />}
               />
             </div>
           </motion.div>

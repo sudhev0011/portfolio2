@@ -1528,6 +1528,103 @@ img {
   color: #dc2626;
 }
 
+/* Resume Page & Actions */
+.about-resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.resume-frame {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-frame__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-zinc-100);
+  border-bottom: 1px solid var(--color-zinc-200);
+}
+
+.resume-frame__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-zinc-700);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resume-frame__bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.resume-frame__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-zinc-700);
+  transition: color 160ms ease;
+}
+
+.resume-frame__link:hover {
+  color: var(--color-zinc-900);
+}
+
+.resume-frame__embed {
+  width: 100%;
+  height: 760px;
+  display: block;
+  border: none;
+  background-color: var(--color-zinc-50);
+}
+
+.resume-frame__fallback {
+  min-height: 300px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--color-zinc-600);
+}
+
+.resume-project-card {
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.resume-project-card:hover {
+  border-color: var(--color-zinc-400);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 809px) {
+  .resume-frame__embed {
+    height: 520px;
+  }
+}
+
 @media (max-width: 960px) {
   .contact-layout {
     grid-template-columns: 1fr;

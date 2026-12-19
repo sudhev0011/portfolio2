@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { contactSteps, profile } from "../data/portfolio";
 import { FaqSection } from "../components/FaqSection";
 import { Button } from "../components/Button";
@@ -120,6 +121,24 @@ export function ContactPage() {
                 <div>
                   <div className="t-body-s">Based in</div>
                   <div>{profile.location}</div>
+                </div>
+                <div>
+                  <div className="t-body-s">Resume</div>
+                  <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
+                    <Link
+                      to="/resume"
+                      style={{ textDecoration: "underline", color: "var(--color-zinc-900)" }}
+                    >
+                      View online
+                    </Link>
+                    <a
+                      href={profile.resumeUrl}
+                      download={profile.resumeFileName}
+                      style={{ textDecoration: "underline", color: "var(--color-zinc-900)" }}
+                    >
+                      Download PDF
+                    </a>
+                  </div>
                 </div>
               </div>
 

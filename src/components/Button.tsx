@@ -14,6 +14,7 @@ interface ButtonProps {
   onClick?: () => void;
   type?: "button" | "submit";
   disabled?: boolean;
+  download?: string | boolean;
 }
 
 export function Button({
@@ -28,6 +29,7 @@ export function Button({
   onClick,
   type = "button",
   disabled = false,
+  download,
 }: ButtonProps) {
   const classes = `lento-btn lento-btn--${variant} lento-btn--${size} ${className}`.trim();
   const content = (
@@ -55,7 +57,14 @@ export function Button({
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={classes} onClick={onClick}>
+      <a
+        href={href}
+        target={download ? undefined : "_blank"}
+        rel={download ? undefined : "noreferrer"}
+        download={download === true ? "" : download || undefined}
+        className={classes}
+        onClick={onClick}
+      >
         {content}
       </a>
     );

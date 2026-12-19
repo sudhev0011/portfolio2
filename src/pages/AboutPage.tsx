@@ -1,5 +1,6 @@
-import { Mail } from "lucide-react";
+import { Download, FileText, Mail } from "lucide-react";
 import { coreTools, experience, profile, strengths } from "../data/portfolio";
+import { Button } from "../components/Button";
 import { GitHubIcon, LinkedInIcon, StackIcon } from "../components/StackIcons";
 
 export function AboutPage() {
@@ -48,6 +49,26 @@ export function AboutPage() {
               >
                 <Mail size={20} strokeWidth={1.8} />
               </a>
+            </div>
+
+            <div className="about-resume-actions">
+              <Button
+                label="View resume"
+                to="/resume"
+                variant="primary"
+                size="sm"
+                showArrow={false}
+                icon={<FileText size={14} strokeWidth={2} aria-hidden="true" />}
+              />
+              <Button
+                label="Download CV"
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
+                variant="secondary"
+                size="sm"
+                showArrow={false}
+                icon={<Download size={14} strokeWidth={2} aria-hidden="true" />}
+              />
             </div>
           </aside>
 

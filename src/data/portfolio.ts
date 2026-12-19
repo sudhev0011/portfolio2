@@ -88,6 +88,8 @@ export const profile = {
   email: "sudhevsureshae@gmail.com",
   github: "https://github.com/sudhev0011",
   linkedin: "https://www.linkedin.com/in/sudhev-suresh",
+  resumeUrl: "/resume/sudhev-resume.pdf",
+  resumeFileName: "Sudhev-Suresh-Resume.pdf",
   availability: "Open to MERN & Full-Stack roles",
   location: "India",
   languages: ["English", "Hindi", "Malayalam (Mother Tongue)"],

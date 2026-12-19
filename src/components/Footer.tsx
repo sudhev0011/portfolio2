@@ -33,6 +33,9 @@ export function Footer() {
               <Link to="/about" className="footer-col__link">
                 About
               </Link>
+              <Link to="/resume" className="footer-col__link">
+                Resume
+              </Link>
               <Link to="/contact" className="footer-col__link">
                 Contact
               </Link>
